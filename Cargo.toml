@@ -21,7 +21,7 @@ serde_json = "1.0"
 
 # File operations and system
 atomic-write-file = "0.3.0"
-chrono = { version = "0.4.44", default-features = false, features = ["clock", "std"] }
+jiff = "1.1.1"
 notify = "8.2.0"
 shellexpand = "3.1.2"
 # Already in the tree through atomic-write-file; adds the safe setrlimit wrapper

@@ -1028,7 +1028,7 @@ This project stands on the shoulders of giants. Special thanks to:
 - **[mlua](https://github.com/mlua-rs/mlua)**: Embedded Lua for reading `hyprland.lua` configs
 - **[Clap](https://github.com/clap-rs/clap)**: For the ergonomic command-line argument parsing
 - **[Serde](https://serde.rs/)**: For the powerful serialization framework
-- **[Chrono](https://github.com/chronotope/chrono)**: For date and time handling (timestamp generation)
+- **[jiff](https://github.com/BurntSushi/jiff)**: Andrew Gallant for date and time handling (backup timestamps in local time)
 - **[Regex](https://github.com/rust-lang/regex)**: For pattern matching in security validation
 - **[thiserror](https://github.com/dtolnay/thiserror)**: David Tolnay for elegant error handling
 - **[anyhow](https://github.com/dtolnay/anyhow)**: David Tolnay for flexible error handling

@@ -328,7 +328,7 @@ pub fn setup_apply_action(
     apply_action.connect_activate(move |_, _| match controller.apply_to_hyprland() {
         Ok(()) => status_banner.show(&format!(
             "Hyprland reloaded at {}.",
-            chrono::Local::now().format("%H:%M:%S")
+            jiff::ZonedDateTime::now().strftime("%H:%M:%S")
         )),
         Err(e) => show_action_error(&window_for_apply, "Apply Failed", &e),
     });

@@ -42,7 +42,6 @@ pub mod validator;
 pub use {error::ConfigError, transaction::ConfigTransaction};
 
 use atomic_write_file::AtomicWriteFile;
-use chrono::Local;
 #[cfg(unix)]
 use std::os::unix::fs::{MetadataExt, PermissionsExt};
 use std::{
@@ -340,7 +339,7 @@ impl ConfigManager {
 
     /// Copies the config to `backups/<file name>.YYYY-MM-DD_HHMMSS`
     fn create_timestamped_backup(&self) -> Result<PathBuf, ConfigError> {
-        let timestamp = Local::now().format("%Y-%m-%d_%H%M%S");
+        let timestamp = jiff::ZonedDateTime::now().strftime("%Y-%m-%d_%H%M%S");
         let backup_path = self
             .backup_dir
             .join(format!("{}.{timestamp}", self.file_name()?));
@@ -377,7 +376,7 @@ impl ConfigManager {
         let entries = fs::read_dir(&self.backup_dir).map_err(ConfigError::Io)?;
 
         // Collect valid backups with their timestamps
-        let mut backups: Vec<(PathBuf, chrono::NaiveDateTime)> = Vec::new();
+        let mut backups: Vec<(PathBuf, jiff::civil::DateTime)> = Vec::new();
 
         for entry in entries {
             let entry = match entry {
@@ -399,7 +398,7 @@ impl ConfigManager {
                 continue;
             };
 
-            match chrono::NaiveDateTime::parse_from_str(timestamp_str, "%Y-%m-%d_%H%M%S") {
+            match jiff::civil::DateTime::strptime("%Y-%m-%d_%H%M%S", timestamp_str) {
                 Ok(timestamp) => {
                     backups.push((path, timestamp));
                 }
