@@ -800,12 +800,13 @@ git push origin main && git push origin v1.1.0
    ```
 
 **Test Coverage**:
-- ✅ Parser: 42 tests (handles comments, includes, multi-line, edge cases)
-- ✅ Conflict Detection: 18 tests (HashMap correctness, normalisation)
-- ✅ Security Validation: 50 tests (danger detection, format guards, entropy detection, edge cases)
-- ✅ Config Management: 38 tests (atomic writes, backups, transactions)
-- ✅ UI Components: 10 tests (controller, helper functions)
-- ✅ Utilities: 7 tests (timestamp formatting, helpers)
+- ✅ Core: 51 tests (parser, conflict detection, validation, types, Lua config, sandbox)
+- ✅ Danger Detection: 28 tests (patterns, entropy, integration)
+- ✅ Config Management: 50 tests (atomic writes, backups, transactions, validator)
+- ✅ UI Components: 32 tests (controller, undo/redo, backup dialog, layout)
+- ✅ IPC: 12 tests (1 ignored, it needs a running Hyprland)
+- ✅ Hostile Lua: 10 integration tests (`tests/hostile_lua.rs`)
+- ✅ Doc tests: 36 (6 more are marked `ignore`)
 
 ### Code Quality Standards
 
@@ -974,7 +975,7 @@ This project maintains comprehensive technical documentation for developers, con
 - Shannon entropy fundamentals and mathematical foundation
 - Implementation decisions (threshold selection, detection order)
 - Theory vs. practice gap (why empirical validation matters)
-- Comprehensive empirical validation (166 passing tests, 7 ignored edge cases)
+- Comprehensive empirical validation (218 passing tests, 7 ignored)
 - Future research directions
 
 This document demonstrates rigorous engineering methodology: theory-guided, empirically-validated security design.
@@ -1027,7 +1028,7 @@ This project stands on the shoulders of giants. Special thanks to:
 - **[mlua](https://github.com/mlua-rs/mlua)**: Embedded Lua for reading `hyprland.lua` configs
 - **[Clap](https://github.com/clap-rs/clap)**: For the ergonomic command-line argument parsing
 - **[Serde](https://serde.rs/)**: For the powerful serialization framework
-- **[Chrono](https://github.com/chronotope/chrono)**: For date and time handling (timestamp generation)
+- **[jiff](https://github.com/BurntSushi/jiff)**: Andrew Gallant for date and time handling (backup timestamps in local time)
 - **[Regex](https://github.com/rust-lang/regex)**: For pattern matching in security validation
 - **[thiserror](https://github.com/dtolnay/thiserror)**: David Tolnay for elegant error handling
 - **[anyhow](https://github.com/dtolnay/anyhow)**: David Tolnay for flexible error handling
@@ -1073,8 +1074,8 @@ This project stands on the shoulders of giants. Special thanks to:
 
 ### Quality Metrics
 - **Test Coverage**:
-  - Rust tests: 171 passing (129 unit + 42 doc tests)
-    - 7 edge cases marked as ignored
+  - Rust tests: 218 passing (182 unit + 36 doc tests)
+    - 7 ignored (1 needs a running Hyprland, 6 are doc examples)
     - 0 failures
   - Shell script tests: 26 passing (3 test scripts covering automation, file monitoring, and Escape key verification)
     - 100% pass rate

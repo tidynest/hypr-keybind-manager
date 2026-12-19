@@ -3,7 +3,7 @@
 **Author:** Eric Jingryd (bakri)
 **System:** TidyNest (Arch Linux)
 **Date:** October 2025
-**Status:** Production (30/30 tests passing)
+**Status:** Production (all 28 danger module tests passing)
 
 ---
 
@@ -15,7 +15,7 @@
 > 1. **Stage 1**: Structural validation (alphabet checking, length validation, padding rules)
 > 2. **Stage 2**: Entropy threshold validation (4.0 bits for base64, 3.0 bits for hex)
 >
-> Both stages must pass for detection. This combines the reliability of structural checks with the mathematical rigor of entropy analysis. The `calculate_entropy()` function is tested (30/30 passing), mathematically correct, and **actively used in production** via `is_likely_base64()` and `is_likely_hex()` functions.
+> Both stages must pass for detection. This combines the reliability of structural checks with the mathematical rigor of entropy analysis. The `calculate_entropy()` function is covered by the 28 danger module tests, mathematically correct, and **actively used in production** via `is_likely_base64()` and `is_likely_hex()` functions.
 >
 > The research in this document **informed the implementation approach** and provides the mathematical foundation for the production system.
 

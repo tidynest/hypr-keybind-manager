@@ -204,7 +204,7 @@ fn test_create_timestamped_backup() {
         "Backup should be in backup directory",
     );
 
-    // Verify: Filename format using chrono parsing
+    // Verify: Filename format, parsed the way list_backups() parses it
     let filename = backup_path.file_name().unwrap().to_str().unwrap();
 
     // Extract timestamp part: "hyprland.conf.2025-10-10_221500" -> "2025-10-10_221500"
@@ -219,11 +219,11 @@ fn test_create_timestamped_backup() {
 
     let timestamp = parts[2];
 
-    // Validate timestamp by parsing with chrono
-    let parsed = chrono::NaiveDateTime::parse_from_str(timestamp, "%Y-%m-%d_%H%M%S");
+    // Validate timestamp by parsing it back
+    let parsed = jiff::civil::DateTime::strptime("%Y-%m-%d_%H%M%S", timestamp);
     assert!(
         parsed.is_ok(),
-        "Timestamp should be valid chrono format: {}",
+        "Timestamp should match %Y-%m-%d_%H%M%S: {}",
         timestamp,
     );
 
