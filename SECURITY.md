@@ -43,8 +43,8 @@ This document outlines the security architecture, threat model, supported versio
 
 | Version | Supported          | Status                |
 |---------|-------------------|-----------------------|
-| ≥ 1.4.2 | ✅ Yes            | Current stable        |
-| < 1.4.2 | ❌ No             | Please upgrade, see the 2026-10-14 audit below |
+| ≥ 1.4.3 | ✅ Yes            | Current stable        |
+| < 1.4.3 | ❌ No             | Please upgrade, see CHANGELOG.md for 1.4.3 |
 
 ---
 
@@ -512,4 +512,4 @@ The author thanks:
 ---
 
 **Last Updated**: 2026-10-14
-**Version**: 1.4.2
+**Version**: 1.4.3
